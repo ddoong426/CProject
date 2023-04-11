@@ -1,7 +1,7 @@
-#include <stdio.h>
+#include <stdio.h> // 기본 입출력 헤더 파일
 
 void main()
 {
-    printf("�ȳ��ϼ���.");
+    printf("¾È³çÇÏ¼¼¿ä.");
 }
 
