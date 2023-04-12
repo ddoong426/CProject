@@ -38,9 +38,9 @@ ex) int hp1 = 300; (O), int 1hp 200; (X)
      3. 변수의 이름은 대소문자를 구분합니다. ex) int attack = 26; , int ATTACK = 16;
       4. 변수의 이름에 공백이 포함될 수 없습니다. ex) int count Down = 3;
       5. 변수의 이름으로 특수 기호는 "$" , "_"만 가능합니다.  ex) int count_Down = 5; mo$ney = 999;
-
+       // printf("안녕하세요");
       */ //<- 전체 주석 끝나는 라인
-
+    
 
 #pragma region 상수
     // 프로그램이 실행되는 동안 더 이상 값을 변경할 수 없는 메모리 공간입니다.
@@ -65,20 +65,23 @@ ex) int hp1 = 300; (O), int 1hp 200; (X)
     // 5. num5 변수 = 리터럴 상수 + 리터럴 상수
 
     int B = 23;
+
     int C = 25;
-    int num1 = B + C;
+    
     int E = 60;
+
     const int F = 5;
+
+    int num1 = B + C;
 
     int num2 = E - F;
     
     int num3 = 123 * B;
 
-        int num4 = 55 / F;
+    int num4 = 55 / F;
 
-        int num5 = 22 + 33;
+    int num5 = 22 + 33;
 #pragma endregion
-
-        // printf("안녕하세요");
+       
 }
 
