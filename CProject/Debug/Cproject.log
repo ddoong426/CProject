@@ -1,3 +1,6 @@
 ﻿  Source.c
 C:\Users\Administrator\Desktop\CProject\CProject\Source.c(1,1): warning C4819: The file contains a character that cannot be represented in the current code page (949). Save the file in Unicode format to prevent data loss
-  Cproject.vcxproj -> C:\Users\Administrator\Desktop\CProject\CProject\Debug\Cproject.exe
+C:\Users\Administrator\Desktop\CProject\CProject\Source.c(5,16): error C3872: '0x80': this character is not allowed in an identifier
+C:\Users\Administrator\Desktop\CProject\CProject\Source.c(44,16): error C3872: '0x80': this character is not allowed in an identifier
+C:\Users\Administrator\Desktop\CProject\CProject\Source.c(58,17): error C2373: 'pi': redefinition; different type modifiers
+C:\Users\Administrator\Desktop\CProject\CProject\Source.c(28): message : see declaration of 'pi'
