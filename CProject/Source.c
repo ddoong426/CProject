@@ -2,7 +2,7 @@
 
 void main() // <-- void main 하나만 존재해야 합니다.
 {
-#pragma region 변수
+
     /*
      변수란?
      데이터를 저장할 수 있는 메모리 공간을 생성하는 것 입니다.
@@ -25,12 +25,12 @@ void main() // <-- void main 하나만 존재해야 합니다.
 
     int data = 100;
 
-    float pi = 3.14f;
-#pragma endregion
+    // 최초로 변수에 값을 저장해주는 과정입니다.
+    int exp = 100; // 변수의 선언
+    exp = 999;
 
 
     //변수의 이름 규칙
-
     /* <-- 전체 주석 시작 라인
              1. 예약어를 사용할 수 없습니다. ex ) int int = 100;
      2. 숫자를 변수의 이름으로 사용할 수 있으나 첫번째 단어로 사용할 수 없습니다.
@@ -41,12 +41,6 @@ ex) int hp1 = 300; (O), int 1hp 200; (X)
 
       */ //<- 전체 주석 끝나는 라인
 
-#pragma region 변수의 초기화
-      // 최초로 변수에 값을 저장해주는 과정입니다.
-    int exp = 100; // 변수의 선언
-    exp = 999;
-
-#pragma endregion
 
 #pragma region 상수
     // 프로그램이 실행되는 동안 더 이상 값을 변경할 수 없는 메모리 공간입니다.
@@ -76,9 +70,13 @@ ex) int hp1 = 300; (O), int 1hp 200; (X)
     int E = 60;
     const int F = 5;
 
-    int num2 = E - F
+    int num2 = E - F;
+    
+    int num3 = 123 * B;
 
+        int num4 = 55 / F;
 
+        int num5 = 22 + 33;
 #pragma endregion
 
         // printf("안녕하세요");
