@@ -6,12 +6,12 @@ void main()
 	// 특정 조건이 거짓이 될 때까지 계속해서 
 	// 주어진 명령문을 실행하는 반복문입니다.
 
-	// int 개수 = 5;
+	// int count = 5;
 	// 
 	// while(count) // <- 조건
 	// {
 	// 	printf("게임 실행...\n");
-	// 개수--;
+	// 	count--;
 	// }
 #pragma endregion
 
@@ -23,7 +23,7 @@ void main()
 	// {
 	//   	if (i == 3)
 	// 		{
-	// 계속;
+	// 			continue;
 	// 		}
 	// 
 	// 		printf("%d ", i);
@@ -40,8 +40,8 @@ void main()
 	// 서로 다른 자료형으로 연산이 이루어질 때 자료형의
 	// 크기가 큰 자료형으로 변환되는 과정입니다.
 
-	// int 정수 = 10;
-	// 부동 소수점 = 2.5f;
+	// int integer = 10;
+	// float decimal = 2.5f;
 	// 
 	// // double > float > int > short > char
 	// // result(12.5f) <- 10.0(float 실수) + 2.5(float 실수)
@@ -68,7 +68,7 @@ void main()
 #pragma region 주소 연산자
 	// 변수의 주소 값을 반환하는 연산자입니다.
 
-	int 데이터 = 333;
+	//int data = 333;
 
 	// %p : 데이터의 주소를 출력하는 서식 지정자입니다.
 	// x64 : 64 비트 (포인터 : 8 Byte)
@@ -82,7 +82,7 @@ void main()
 #pragma region 포인터
 	// 메모리의 주소 값을 저장할 수 있는 변수입니다.
 
-	// int 상자 = 100;
+	// int box = 100;
 	// int box1 = 999;
 	// 
 	// // ptr [box의 주소] <- box의 주소
@@ -92,7 +92,7 @@ void main()
 	// // 포인터 변수에 변수의 주소를 저장하게 되면
 	// // 해당 변수의 시작 주소를 가리키게 됩니다.
 	// printf("ptr 변수의 값 : %p\n", ptr);
-	// printf("PTR 변수의 주솟값 : %p\n", &ptr);
+	// printf("ptr 변수의 주솟값 : %p\n", &ptr);
 	// printf("box 변수의 주솟값 : %p\n", &box);
 	// 
 	// printf("box 변수의 값 : %d\n", box);
@@ -101,7 +101,7 @@ void main()
 	// 
 	// printf("box 변수의 값 : %d\n", box);
 	// 
-	// // PTR [box1의 주소] <- box1의 주소
+	// // ptr [box1의 주소] <- box1의 주소
 	// ptr = &box1;
 	// 
 	// *ptr = -999;
@@ -109,7 +109,7 @@ void main()
 	// printf("box 변수의 값 : %d\n", box);
 	// printf("box1 변수의 값 : %d\n", box1);
 	// 
-	// 체력 10배 = 5.<>;
+	// double health = 10.5;
 	// 
 	// // int ptr1 4 byte의 메모리 공간을 읽는다.
 	// int * ptr1 = &health;
@@ -122,14 +122,3 @@ void main()
 	// printf("ptr1 변수가 가리키는 값 : %lf\n", *ptr1);
 
 #pragma endregion
-
-
-
-
-
-
-
-
-
-
-}
