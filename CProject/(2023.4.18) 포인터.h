@@ -113,7 +113,7 @@ void main()
 	double health = 10.5;
 
 	// int ptr1 4 byte의 메모리 공간을 읽는다.
-	int* ptr1 = &health;
+	// int* ptr1 = &health;
 
 	printf("ptr1 변수의 값 : %p\n", ptr1);
 

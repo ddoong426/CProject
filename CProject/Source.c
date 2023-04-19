@@ -1,3 +1,4 @@
+
 #include <stdio.h> // 기본 입출력 헤더 파일
 
 void main()
@@ -102,17 +103,17 @@ void main()
 	// ☆☆
 	// ☆☆☆
 
-int number = 0;
-scanf_s("%d", &number);
-
-for (int i = 0; i < number; i++)
-{
-	for (int j = 0; j i++)
-	{
-		
-	}
-	printf("\n")
-}
+      int number = 0;
+      scanf_s("%d", &number);
+      
+      for (int i = 0; i < number; i++)
+      {
+      	for (int j = 0; j <= i; j++)
+      	{
+      		printf("☆");
+      	}
+      	printf("\n");
+ }
 
 
 
