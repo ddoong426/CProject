@@ -68,9 +68,7 @@ ex) int hp1 = 300; (O), int 1hp 200; (X)
     // 5. num5 변수 = 리터럴 상수 + 리터럴 상수
 
     int B = 23;
-
     int C = 25;
-
     int E = 60;
 
     const int F = 5;
@@ -84,6 +82,9 @@ ex) int hp1 = 300; (O), int 1hp 200; (X)
     int num4 = 55 / F;
 
     int num5 = 22 + 33;
+    
+    
+ 
 #pragma endregion
 
 }
