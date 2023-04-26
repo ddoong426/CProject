@@ -7,7 +7,7 @@ void main()
 	/*
 	char character = 'B';
 	int data = 100;
-	float decimal = 9.9531111111f;
+	float decimal = 9.9531f;
 	// 출력하기 위한 자료형의 정보를 명시적으로
 	// 지정해주는 것입니다.
 	// "%c" 문자 (서식 지정자)
