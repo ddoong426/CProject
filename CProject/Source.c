@@ -1,65 +1,88 @@
 #define _CRT_SECURE_NO_WARNINGS
 
 #include <stdio.h> 
-
-#pragma region 자기 참조 구조체
-	// 자기 자신을 가리키는 포인터가
-	// 구조체의 멤버로 들어가 있는 구조체입니다.
-typedef struct Node
+#include <stdarg.h>
+void Array(int array[], int size)
 {
-	int data;
-	struct Node* next;
-	}Node;
+	for (int i = 0; i < size; i++)
+	{
+		array[i] = 100 * i;
 
-#pragma endregion
+		// array[0](0)
+		// array[1](100)
+	}
+}
 
+void ChangeString(char str[] )
+{
+	for (int i = 0; str[i] != '\0'; i++)
+	{
+		str[i] = str[i] - 32;
+		printf("%c", (char)str[i]);
+	}
+}
+
+void Information(int size, ...)
+{
+	// va_list
+	// 각 가변 인자의 시작 주소를 가리키는 포인터입니다.
+	va_list argPtr;
+
+	// va_start
+	// va_list로 만들어진 포인터에게 가변인자 중 첫 번째
+	// 인자의 주소를 가르쳐주는 매크로입니다.
+	va_start(argPtr, size);
+
+	int result = 0;
+
+	
+	for (int i = 0; i < size; i++)
+	{
+		// va_arg
+		// 특정 가변인자를 가리키고 잇는 va_list의 포인터를
+		// 다음 가변인자로 이동시켜 주는 매크로입니다.
+		result += va_arg(argPtr, int);
+	}
+
+
+	printf("result 변수의 값 : %d\n", result);
+
+	// va_end
+	// 사용한 가변인자 변수를 끝낼 때 NULL로 돌려주는
+	// 매크로입니다.
+	va_end(argPtr);
+}
 
 int main() 
 {
-#pragma region 자기 참조 구조체
-	// Node node1 = { 100,NULL };
-	// Node node2 = { 200,NULL };
-	// Node node3 = { 300,NULL };
+#pragma region 매개변수 배열
+	// int dataList[5] = { 1,2,3,4,5 };
 	// 
-	// printf("node1의 data 값 : %d\n", node1.data);
-	// printf("node2의 data 값 : %d\n", node2.data);
-	// printf("node3의 data 값 : %d\n", node3.data);
+	// Array(dataList, 5);
 	// 
-	// node1.next = &node2;
-	// node2.next = &node3;
-	// node3.next = NULL;
-	// 
-	// node1.next->data = 999;
-	// 
-	// printf("node1의 data 값 : %d\n", node1.data);
-	// printf("node2의 data 값 : %d\n", node2.data);
-	// 
-	// Node* currentPtr;
-	// currentPtr = &node1;
-	// 
-	//  while (currentPtr != NULL)
-	//  {
-	//  	printf("data의 값 : %d\n", currentPtr->data);
-	// 	currentPtr = currentPtr->next;
-	//  }
-#pragma endregion
-	
-#pragma region 삼항 연산자
-	// (변수) 조건 ? 참 : 거짓
+	// for (int i = 0; i < 5; i++)
+	// {
+	// 	printf("%d ", dataList[i]);
+	// }
 
-	// int data = 0;
+
+	// char ptr[10];
 	// 
-	//     // (조건)   ? (참) (거짓)
-	// data = 10 != 10 ? 100 : 445;
+	// scanf("%s", ptr);
 	// 
-	// printf("data의 값 : %d\n", data);
+	// // 소문자 입력
+	// ChangeString(ptr);
+
+	// 소문자로 입력된 값이 대문자로 출력되도록 해주세요.
 #pragma endregion
 
-	char string[10];
+#pragma region 가변 인수
+	// 매개변수로 들어오는 값의 개수와 상관없이
+	// 동적으로 인수를 받을 수 있는 인수입니다.
 
-	scanf("%[^\n]s", string);
-
-	printf("string의 값 : %s", string);
+	Information(2, 10, 20);
+	Information(5, 1, 2, 3, 4, 5);
+#pragma endregion
 
 	return 0;
 }
