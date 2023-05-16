@@ -83,5 +83,8 @@
     <ClInclude Include="(2023.5.12) 랜덤 함수.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="(2023.5.15) 키 입력 함수.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
