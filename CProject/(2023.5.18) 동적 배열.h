@@ -1,3 +1,4 @@
+#pragma once
 #define _CRT_SECURE_NO_WARNINGS
 
 #include <stdio.h> 
@@ -5,30 +6,30 @@
 #include <windows.h>
 
 
- int main() 
- {
+int main()
+{
 #pragma region 동적 배열
-     // HEAP이라는 메모리 공간을 이용하여
-     // 배열의 크기를 컴파일 단계가 아닌 실행 시간에
-     // 가변적으로 바꿀 수 있는 배열입니다.
+    // HEAP이라는 메모리 공간을 이용하여
+    // 배열의 크기를 컴파일 단계가 아닌 실행 시간에
+    // 가변적으로 바꿀 수 있는 배열입니다.
 
-    // int size = 10;
-    //
-    // scanf("%d", &size);
-    //
-    // int* arrayPtr = (int *)malloc(sizeof(int) * size);
-    //
-    // for (int i = 0; i < size; i++)
-    // {
-    //     arrayPtr[i] = size * i;
-    // }
-    //
-    // for (int i = 0; i < size; i++)
-    // {
-    //     printf("arrayPtr[%d]의 값 : %d\n", i, arrayPtr[i]);
-    // }
-    //
-    // free(arrayPtr);
+   // int size = 10;
+   //
+   // scanf("%d", &size);
+   //
+   // int* arrayPtr = (int *)malloc(sizeof(int) * size);
+   //
+   // for (int i = 0; i < size; i++)
+   // {
+   //     arrayPtr[i] = size * i;
+   // }
+   //
+   // for (int i = 0; i < size; i++)
+   // {
+   //     printf("arrayPtr[%d]의 값 : %d\n", i, arrayPtr[i]);
+   // }
+   //
+   // free(arrayPtr);
 
 #pragma endregion
 
@@ -63,5 +64,5 @@
 
 
 
- 	return 0;
- }
+    return 0;
+}
