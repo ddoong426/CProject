@@ -3,79 +3,40 @@
 #include <stdio.h> 
 #include <conio.h>
 #include <windows.h>
+#include <stdlib.h>
+#include <time.h>
 
 #define UP 72
 #define LEFT 75
 #define RIGHT 77
 #define DOWN 80
 
-#define WIDTH 11
-#define HEIGHT 11
+#define WIDTH 32
+#define HEIGHT 62
+
 
 typedef struct Player
+{
+    int x = 0;
+    int y;
+    const char* shape;
+}Player;
+
+typedef struct Enemy
 {
     int x;
     int y;
     const char* shape;
-}Player;
+}Enemy;
 
 void GotoXY(int x, int y)
 {
     COORD position = { x,y };
 
     SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), position);
-
 }
 
-// 미로 맵 데이터
-char maze[WIDTH][HEIGHT];
-
-// 미로 맵 생성
-void CreateMaze()
-{
-    // 0 : 빈 공간 ("  ")
-    // 1 : 벽 ("■")
-    // 2 : 탈출구(포탈) ◎
-
-    strcpy(maze[0], "1111111121");
-    strcpy(maze[1], "1000010001");
-    strcpy(maze[2], "1011010111");
-    strcpy(maze[3], "1001010111");
-    strcpy(maze[4], "1101100001");
-    strcpy(maze[5], "1101101101");
-    strcpy(maze[6], "1101101001");
-    strcpy(maze[7], "1000010011");
-    strcpy(maze[8], "1011110101");
-    strcpy(maze[9], "1000000001");
-    strcpy(maze[10],"1111111111");
-}
-
-void Renderer()
-{
-    // Hint ) 이중for문 이용
-    
-    for (int i = 0; i < WIDTH; i++)
-    {
-        for (int j = 0; j < HEIGHT; j++)
-        {     
-            if (maze[i][j] == '0')
-            {
-                printf("  ");
-            }
-            else if (maze[i][j] == '1')
-            {
-                printf("■");
-            }
-            else if (maze[i][j] == '2')
-            {
-                printf("◎");
-            }
-        }
-        printf("\n");
-    }
-}
-
-void Keyboard(char map[WIDTH][HEIGHT],Player * ptrplayer)
+void Keyboard(Player* ptrplayer)
 {
 
     char key = 0;
@@ -89,54 +50,69 @@ void Keyboard(char map[WIDTH][HEIGHT],Player * ptrplayer)
 
         switch (key)
         {
-        case UP:
-            if (maze[ptrplayer->y - 1][ptrplayer->x / 2] != '1')
-            {
-                ptrplayer->y--;
-            }
-            break;
         case LEFT:
-            if (maze[ptrplayer->y - 1][ptrplayer->x / 2 - 1] != '1')
+            if (ptrplayer->x > 1)
             {
                 ptrplayer->x -= 2;
             }
             break;
         case RIGHT:
-            if (maze[ptrplayer->y][ptrplayer->x / 2 + 1] != '1')
+            if (ptrplayer->x < 31)
             {
                 ptrplayer->x += 2;
             }
             break;
-        case DOWN:
-            if (maze[ptrplayer->y + 1][ptrplayer->x / 2] != '1')
-            {
-                ptrplayer->y++;
-            }
-            break;
-
         }
     }
 
 }
 
- int main() 
- {
+int  RandomX()
+{
+    srand(time(NULL));
 
-     Player player = { 1,1,"★" };
+    int random = rand() % 35;
  
-     CreateMaze();
+    if (random % 2 == 1)
+    {
+        random += 1;
+    }
 
-     while (1)
-     {
-         Renderer();
+    return random;
+}
+ int main() 
+ { 
+      system("mode con cols=34 lines=25");
+    
+     
+      Player player = { 16,24,"★" };
+      Enemy enemy = { RandomX(),0,"♨" };
+     
+      while (1)
+      {
+          Keyboard(&player);
+        
+          if (enemy.y >= 25)
+          {
+              enemy.y = 0;
+              enemy.x = RandomX();
+          }
 
-         Keyboard(maze, &player);
-
-         GotoXY(player.x, player.y);
-         printf("%s", player.shape);
-
-         Sleep(100);
+          if (player.x == enemy.x && player.y == enemy.y)
+          {
+              break;
+          }
+         
+          GotoXY(enemy.x, enemy.y++);
+          printf("%s", enemy.shape);
+          
+          GotoXY(player.x, player.y);
+          printf("%s", player.shape);
+         
+          Sleep(30);
          system("cls");
-     }
+      } 
+     printf("\n\n\n\n\n\n               패배\n\n\n\n\n");
  	return 0;
+
  }
