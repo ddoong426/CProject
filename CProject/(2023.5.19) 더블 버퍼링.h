@@ -139,7 +139,7 @@ void ScreenPrint(int x, int y, const char* string)
 int main()
 {
     // PlaySound(TEXT("Sound.wav"), NULL, SND_ASYNC); // 일반 재생
-    PlaySound(TEXT("Sound.wav"), NULL, SND_ASYNC | SND_LOOP); // 일반 재생
+    PlaySound(TEXT("Sound.wav"), NULL, SND_ASYNC | SND_LOOP); // 반복 재생
 
     SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 1);
     Player player = { 5,5,"★" };

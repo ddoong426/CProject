@@ -1,48 +1,40 @@
 #define _CRT_SECURE_NO_WARNINGS
 
-#include <stdio.h> 
+#include <stdio.h>
 #include <conio.h>
 #include <windows.h>
-#include <stdlib.h>
-#include <time.h>
+#include "FrameWork/LoadManager.h"
+
+
+
 
 #define UP 72
-#define LEFT 75
-#define RIGHT 77
 #define DOWN 80
 
-#define WIDTH 32
-#define HEIGHT 62
-
-
-typedef struct Player
-{
-    int x = 0;
-    int y;
-    const char* shape;
-}Player;
-
-typedef struct Enemy
-{
-    int x;
-    int y;
-    const char* shape;
-}Enemy;
+#define LEFT 75
+#define RIGHT 77
 
 void GotoXY(int x, int y)
 {
-    COORD position = { x,y };
+    COORD position = { x, y };
 
     SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), position);
 }
 
-void Keyboard(Player* ptrplayer)
+typedef struct Select
 {
+    int x, y;
+    const char* shape;
+}Select;
 
+void Keyboard(Select*selectPtr)
+{
     char key = 0;
+
     if (_kbhit())
     {
         key = _getch();
+
         if (key == -32)
         {
             key = _getch();
@@ -50,69 +42,51 @@ void Keyboard(Player* ptrplayer)
 
         switch (key)
         {
-        case LEFT:
-            if (ptrplayer->x > 1)
-            {
-                ptrplayer->x -= 2;
-            }
+        case UP: selectPtr->y -= 5;
             break;
-        case RIGHT:
-            if (ptrplayer->x < 31)
-            {
-                ptrplayer->x += 2;
-            }
+        case DOWN: selectPtr->y += 5;
             break;
         }
     }
-
 }
 
-int  RandomX()
+void Typing(unsigned int speed, const char* content)
 {
-    srand(time(NULL));
+    int i = 0;
 
-    int random = rand() % 35;
- 
-    if (random % 2 == 1)
+    while (content[i] != '\0')
     {
-        random += 1;
+        printf("%c", content[i++]);
+        fflush(stdout);
+        Sleep(speed);
     }
-
-    return random;
 }
- int main() 
- { 
-      system("mode con cols=34 lines=25");
+
+int main()
+{
+
+    // ReadTextFile("DB.txt");
+    // Typing(60, "Dongstoria");
+
+    int stage = 0;
     
-     
-      Player player = { 16,24,"¡Ú" };
-      Enemy enemy = { RandomX(),0,"¢Í" };
-     
-      while (1)
-      {
-          Keyboard(&player);
-        
-          if (enemy.y >= 25)
-          {
-              enemy.y = 0;
-              enemy.x = RandomX();
-          }
+    Select select = { 15,29,"¢Ñ" };
 
-          if (player.x == enemy.x && player.y == enemy.y)
-          {
-              break;
-          }
-         
-          GotoXY(enemy.x, enemy.y++);
-          printf("%s", enemy.shape);
-          
-          GotoXY(player.x, player.y);
-          printf("%s", player.shape);
-         
-          Sleep(30);
-         system("cls");
-      } 
-     printf("\n\n\n\n\n\n               ÆÐ¹è\n\n\n\n\n");
- 	return 0;
+    while (1)
+    {
+        Keyboard(&select);
+        switch (stage)
+        {
+        case 0: ReadTextFile("Resources/DB.txt");
+            break;
+        case 1: ReadTextFile("Monster.txt");
+            break;
+        }
 
- }
+        system("cls");
+    }
+    GotoXY(select.x, select.y);
+    printf("%s", select.shape);
+
+    return 0;
+}

@@ -1,5 +1,4 @@
 ﻿  Source.cpp
-C:\Users\김동주\Desktop\Cproject\CProject\CProject\Source.cpp(32,24): warning C4838: 'int'에서 'SHORT'(으)로의 변환에는 축소 변환이 필요합니다.
-C:\Users\김동주\Desktop\Cproject\CProject\CProject\Source.cpp(32,26): warning C4838: 'int'에서 'SHORT'(으)로의 변환에는 축소 변환이 필요합니다.
-C:\Users\김동주\Desktop\Cproject\CProject\CProject\Source.cpp(70,15): warning C4244: '인수': 'time_t'에서 'unsigned int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
-  Cproject.vcxproj -> C:\Users\김동주\Desktop\Cproject\CProject\CProject\x64\Debug\Cproject.exe
+C:\Users\mom11\OneDrive\Desktop\CProject\CProject\CProject\Source.cpp(20,24): warning C4838: 'int'에서 'SHORT'(으)로의 변환에는 축소 변환이 필요합니다.
+C:\Users\mom11\OneDrive\Desktop\CProject\CProject\CProject\Source.cpp(20,27): warning C4838: 'int'에서 'SHORT'(으)로의 변환에는 축소 변환이 필요합니다.
+  Cproject.vcxproj -> C:\Users\mom11\OneDrive\Desktop\CProject\CProject\CProject\x64\Debug\Cproject.exe
